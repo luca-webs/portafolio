@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca Webs · Sitios web para comercios de Buenos Aires</title>
+<meta name="description" content="Rediseño de sitios web para comercios y servicios de la Ciudad de Buenos Aires: salones de eventos, estética y odontología. Mirá los trabajos y las demos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#f4f0e8;--tinta:#141414;--suave:#5d5a54;--acento:#ff4d2e;--linea:#d9d3c7;--tarjeta:#fffdf9;--curva:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1;letter-spacing:-.02em}
+.wrap{position:relative;z-index:1;width:min(1200px,100% - 40px);margin-inline:auto}
+#fondo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.brillo{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(560px circle at var(--mx,70%) var(--my,25%),color-mix(in srgb,var(--acento) 22%,transparent),transparent 62%)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font:800 1.35rem/1 "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--acento)}
+.top nav{display:flex;gap:26px;font-weight:600;font-size:.95rem}
+.top nav a{text-decoration:none;padding:8px 0}
+.top nav a:hover{color:var(--acento)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(30px,6vw,80px) 0 clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(2.7rem,8vw,6.6rem);max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--acento)}
+.hero p{margin-top:26px;max-width:52ch;font-size:clamp(1.1rem,1rem + .5vw,1.35rem);color:var(--suave)}
+.btn{will-change:transform;display:inline-flex;align-items:center;gap:10px;margin-top:32px;min-height:56px;padding:14px 30px;border-radius:99px;background:var(--tinta);color:var(--papel);font-weight:700;text-decoration:none;transition:transform .25s var(--curva),background .25s}
+.btn:hover{background:var(--acento)}
+.btn[hidden]{display:none}
+section{padding:clamp(40px,6vw,80px) 0}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:34px}
+.sec-h h2{font-size:clamp(2rem,5vw,3.6rem)}
+.sec-h p{color:var(--suave);max-width:44ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;border:1.5px solid var(--tinta);border-radius:99px;background:transparent;padding:8px 20px;font:700 .92rem "Manrope",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.chips button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.chips button:hover{background:var(--acento);border-color:var(--acento);color:#fff}
+.destacado{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(22px,4vw,56px);align-items:center;background:var(--tinta);color:var(--papel);border-radius:32px;padding:clamp(18px,3vw,36px)}
+.destacado .foto{border-radius:20px;overflow:hidden}
+.destacado h3{font-size:clamp(1.9rem,4vw,3rem);margin:14px 0}
+.destacado p{color:#cfcabf;max-width:46ch}
+.sello{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--acento);color:#fff;font:700 .8rem "Manrope",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.destacado .btn{background:var(--papel);color:var(--tinta)}
+.destacado .btn:hover{background:var(--acento);color:#fff}
+.grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.card{display:flex;flex-direction:column;background:var(--tarjeta);border:1px solid var(--linea);border-radius:24px;overflow:hidden;text-decoration:none;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .3s var(--curva),box-shadow .35s var(--curva);position:relative}
+.card:hover{--ty:-6px;box-shadow:0 26px 50px -26px rgba(20,20,20,.45)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(260px circle at var(--lx,50%) var(--ly,0%),rgba(255,255,255,.55),transparent 60%);mix-blend-mode:soft-light;transition:opacity .3s}
+.card:hover::after{opacity:1}
+.card[hidden]{display:none}
+.card .foto{overflow:hidden;aspect-ratio:16/10;background:var(--linea)}
+.card .foto img{height:100%;object-fit:cover;object-position:top;transition:transform .8s var(--curva)}
+.card:hover .foto img{transform:scale(1.05)}
+.card .info{display:flex;flex-direction:column;gap:6px;padding:20px 22px 24px;flex:1}
+.card .rubro{font:700 .78rem "Manrope",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acento)}
+.card h3{font-size:1.5rem}
+.card p{color:var(--suave);font-size:.98rem}
+.card .ver{margin-top:auto;padding-top:12px;font-weight:700}
+.card .ver::after{content:" →";transition:margin .25s}
+.card:hover .ver::after{margin-left:6px}
+.nota{margin-top:30px;color:var(--suave);font-size:.95rem;max-width:70ch}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;counter-reset:p}
+.pasos li{list-style:none;border-top:2px solid var(--tinta);padding-top:18px}
+.pasos li::before{counter-increment:p;content:"0" counter(p);display:block;font:800 1.1rem "Bricolage Grotesque",sans-serif;color:var(--acento);margin-bottom:10px}
+.pasos h3{font-size:1.5rem;margin-bottom:8px}
+.pasos p{color:var(--suave)}
+.contacto{text-align:center;padding-block:clamp(60px,9vw,120px)}
+.contacto h2{font-size:clamp(2.2rem,6vw,4.6rem);max-width:16ch;margin-inline:auto}
+.contacto p{margin:18px auto 0;max-width:46ch;color:var(--suave)}
+footer{padding:30px 0 50px;color:var(--suave);font-size:.9rem;border-top:1px solid var(--linea)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--curva),transform .7s var(--curva)}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:900px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr))}.destacado{grid-template-columns:minmax(0,1fr)}.pasos{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.grilla{grid-template-columns:minmax(0,1fr)}.top nav{gap:16px;font-size:.88rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Probá tu web */
+.probar{background:var(--tarjeta);border:1.5px solid var(--tinta);border-radius:28px;padding:clamp(18px,2.4vw,28px);box-shadow:10px 10px 0 var(--tinta);--c:var(--acento)}
+.probar h2{font-size:1.55rem;margin-bottom:4px}
+.probar .sub{color:var(--suave);font-size:.95rem;margin-bottom:16px}
+.probar label.campo{display:block;font-weight:700;font-size:.9rem}
+.probar input[type=text]{display:block;width:100%;margin-top:6px;min-height:50px;border:1.5px solid var(--linea);border-radius:14px;background:#fff;padding:10px 14px;font:600 1rem "Manrope",sans-serif;color:var(--tinta)}
+.probar input[type=text]:focus{border-color:var(--c);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.probar fieldset{border:0;margin:14px 0}
+.probar legend{font-weight:700;font-size:.9rem;margin-bottom:8px}
+.colores{display:flex;gap:10px}
+.colores label{position:relative;cursor:pointer}
+.colores input{position:absolute;opacity:0;inset:0}
+.colores span{display:block;width:44px;height:44px;border-radius:50%;background:var(--k);border:3px solid transparent;box-shadow:0 0 0 1.5px var(--linea);transition:transform .25s var(--curva),box-shadow .25s}
+.colores label:hover span{transform:scale(1.12)}
+.colores input:checked+span{box-shadow:0 0 0 3px var(--tinta);transform:scale(1.08)}
+.colores input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:3px}
+.maqueta{border:1.5px solid var(--tinta);border-radius:16px;overflow:hidden;background:#fff}
+.mq-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1.5px solid var(--linea)}
+.mq-bar i{width:9px;height:9px;border-radius:50%;background:var(--linea)}
+.mq-logo{margin-right:auto;font:800 .95rem "Bricolage Grotesque",sans-serif;color:var(--c);max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .3s}
+.mq-hero{padding:22px 16px 24px;background:linear-gradient(160deg,#fff 40%,color-mix(in srgb,var(--c) 16%,#fff))}
+.mq-hero strong{display:block;font:800 clamp(1.5rem,3vw,2rem)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.mq-hero span{display:block;margin:8px 0 14px;font-size:.9rem;color:var(--suave)}
+.mq-btn{display:inline-block;padding:8px 16px;border-radius:99px;background:var(--c);color:#fff;font:700 .82rem "Manrope",sans-serif;transition:background .3s}
+.mq-hero.pulso .mq-btn{animation:pulso .6s var(--curva)}
+@keyframes pulso{50%{transform:scale(1.12)}}
+
+.tlds{display:flex;flex-wrap:wrap;gap:8px}
+.tlds label{position:relative;cursor:pointer}
+.tlds input{position:absolute;opacity:0;inset:0}
+.tlds span{display:block;min-height:44px;padding:10px 18px;border:1.5px solid var(--tinta);border-radius:99px;font:700 .95rem "Manrope",sans-serif;transition:background .2s,color .2s}
+.tlds label:hover span{background:var(--linea)}
+.tlds input:checked+span{background:var(--tinta);color:var(--papel)}
+.tlds input:focus-visible+span{outline:3px solid var(--c);outline-offset:3px}
+.mq-url{display:flex;align-items:center;gap:6px;margin-right:auto;min-width:0;max-width:78%;padding:6px 12px;border-radius:99px;background:#f1ede4;font:600 .86rem "Manrope",sans-serif;color:var(--tinta);overflow:hidden;white-space:nowrap}
+.mq-url svg{flex:none;color:var(--c)}
+.mq-url b{overflow:hidden;text-overflow:ellipsis;font-weight:800}
+.mq-url #mq-tld{color:var(--suave)}
+.aviso-dom{margin-top:12px;font-size:.82rem;color:var(--suave)}
+/* Cartel gigante del pie */
+.gigante{margin-top:40px;font:800 clamp(3rem,15.5vw,13rem)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;text-align:center;color:transparent;-webkit-text-stroke:2px var(--tinta);background:radial-gradient(220px circle at var(--gx,50%) var(--gy,50%),var(--acento),transparent 70%);-webkit-background-clip:text;background-clip:text;user-select:none;cursor:default;padding-bottom:.08em;overflow:hidden}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.brillo{display:none}.card,.card::after{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="fondo" aria-hidden="true"></canvas>
+<div class="brillo" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">Luca<b>.</b>Webs</a>
+    <nav aria-label="Principal"><a href="#trabajos">Trabajos</a><a href="#como">Cómo trabajo</a><a href="#contacto">Contacto</a></nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-txt">
+      <h1>Sitios web que hacen que <em>te escriban</em>.</h1>
+      <p>Rediseño la web de comercios y servicios de Buenos Aires: más claras, rápidas en el celular y con un botón directo a WhatsApp.</p>
+      <a class="btn js-wa" href="#contacto" data-msg="Hola, vi tu portafolio y quiero consultar por una web.">Quiero mi web</a>
+    </div>
+    <div class="probar reveal" aria-labelledby="h-prob">
+      <h2 id="h-prob">Probá tu dominio</h2>
+      <p class="sub">Escribí el nombre de tu negocio y mirá cómo quedaría tu dirección web.</p>
+      <label class="campo">Nombre de tu negocio<input type="text" id="neg" maxlength="22" placeholder="Ej.: Estética Luna" autocomplete="off"></label>
+      <fieldset>
+        <legend>Terminación</legend>
+        <div class="tlds">
+          <label><input type="radio" name="tld" value=".com.ar" checked><span>.com.ar</span></label>
+          <label><input type="radio" name="tld" value=".com"><span>.com</span></label>
+          <label><input type="radio" name="tld" value=".ar"><span>.ar</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Color de tu marca</legend>
+        <div class="colores">
+          <label><input type="radio" name="col" value="#ff4d2e" aria-label="Naranja" checked><span style="--k:#ff4d2e"></span></label>
+          <label><input type="radio" name="col" value="#2f6fed" aria-label="Azul"><span style="--k:#2f6fed"></span></label>
+          <label><input type="radio" name="col" value="#1f9d6b" aria-label="Verde"><span style="--k:#1f9d6b"></span></label>
+          <label><input type="radio" name="col" value="#b341e6" aria-label="Violeta"><span style="--k:#b341e6"></span></label>
+          <label><input type="radio" name="col" value="#e0a000" aria-label="Dorado"><span style="--k:#e0a000"></span></label>
+        </div>
+      </fieldset>
+      <div class="maqueta" aria-live="polite">
+        <div class="mq-bar"><span class="mq-url"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b id="mq-dom">tunegocio</b><span id="mq-tld">.com.ar</span></span><i></i><i></i><i></i></div>
+        <div class="mq-hero" id="mq-hero"><strong id="mq-tit">Tu negocio</strong><span>Tu web, lista para que te escriban.</span><b class="mq-btn">Escribinos</b></div>
+      </div>
+      <p class="aviso-dom">Es una vista de cómo quedaría. La disponibilidad se confirma al registrarlo.</p>
+    </div>
+  </div>
+
+  <section id="trabajos" aria-labelledby="h-trab">
+    <div class="sec-h reveal">
+      <h2 id="h-trab">Trabajos</h2>
+      <p>Un sitio ya entregado y propuestas de rediseño armadas con la información real de cada negocio.</p>
+    </div>
+
+    <article class="destacado reveal" aria-label="Sitio entregado: Multiespacios Mágicos">
+      <div class="foto"><img src="img/multiespacios.jpg" width="1000" height="625" alt="Portada del sitio de Multiespacios Mágicos: salones con gran parque arbolado"></div>
+      <div>
+        <span class="sello">Sitio entregado</span>
+        <h3>Multiespacios Mágicos</h3>
+        <p>Dos salones de fiestas con parque, en Coghlan y Belgrano. Galerías por salón, formulario que arma la consulta completa y la lleva a WhatsApp, y un dominio propio.</p>
+        <a class="btn" href="https://multiespaciosmagicos.com" target="_blank" rel="noopener">Ver el sitio</a>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="h-demos" style="padding-top:0">
+    <div class="sec-h reveal">
+      <h2 id="h-demos">Demos de rediseño</h2>
+      <div class="chips" role="group" aria-label="Filtrar por rubro">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="eventos" aria-pressed="false">Salones y eventos</button>
+        <button type="button" data-f="salud" aria-pressed="false">Estética y salud</button>
+      </div>
+    </div>
+
+    <div class="grilla" id="grilla">
+      <a class="card reveal" data-r="eventos" href="https://luca-webs.github.io/demos/complejo-goyena/" target="_blank" rel="noopener">
+        <div class="foto"><img loading="lazy" src="img/complejo-goyena.jpg" width="1000" height="625" alt="Demo de Complejo Goyena Eventos: título con neón sobre una pista con bolas espejadas"></div>
+        <div class="info"><span class="rubro">Salón de eventos · Caballito</span><h3>Complejo Goyena</h3><p>Pista, neón y presupuesto en un mensaje.</p><span class="ver">Ver demo</span></div>
+      </a>
+      <a class="card reveal" data-r="eventos" href="https://luca-webs.github.io/demos/look-eventos/" target="_blank" rel="noopener">
+        <div class="foto"><img loading="lazy" src="img/look-eventos.jpg" width="1000" height="625" alt="Demo de Look Eventos: salón violeta con luces y el título El sueño de tu fiesta"></div>
+        <div class="info"><span class="rubro">Salón de fiestas · Flores</span><h3>Look Eventos</h3><p>Una portada que se enciende como la fiesta.</p><span class="ver">Ver demo</span></div>
+      </a>
+      <a class="card reveal" data-r="eventos" href="https://luca-webs.github.io/demos/show-del-mono/" target="_blank" rel="noopener">
+        <div class="foto"><img loading="lazy" src="img/show-del-mono.jpg" width="1000" height="625" alt="Demo de El Show del Mono: salones de fiestas infantiles con globos y juegos"></div>
+        <div class="info"><span class="rubro">Fiestas infantiles · Villa Crespo</span><h3>El Show del Mono</h3><p>Color, juegos y tres sedes para elegir.</p><span class="ver">Ver demo</span></div>
+      </a>
+      <a class="card reveal" data-r="salud" href="https://luca-webs.github.io/demos/aura-estetica/" target="_blank" rel="noopener">
+        <div class="foto"><img loading="lazy" src="img/aura-estetica.jpg" width="1000" height="625" alt="Demo de Aura Estética: spa a media luz con una ventana en forma de farol"></div>
+        <div class="info"><span class="rubro">Spa y estética · Villa Crespo</span><h3>Aura Estética</h3><p>Un spa a media luz y una visita que se arma a medida.</p><span class="ver">Ver demo</span></div>
+      </a>
+      <a class="card reveal" data-r="salud" href="https://luca-webs.github.io/demos/esthetics-one/" target="_blank" rel="noopener">
+        <div class="foto"><img loading="lazy" src="img/esthetics-one.jpg" width="1000" height="625" alt="Demo de Esthetics One: medicina estética en Belgrano con un arco de fotos del centro"></div>
+        <div class="info"><span class="rubro">Medicina estética · Belgrano</span><h3>Esthetics One</h3><p>Tratamientos, promociones y turnos por WhatsApp.</p><span class="ver">Ver demo</span></div>
+      </a>
+      <a class="card reveal" data-r="salud" href="https://luca-webs.github.io/demos/odontologia-caballito/" target="_blank" rel="noopener">
+        <div class="foto"><img loading="lazy" src="img/odontologia-caballito.jpg" width="1000" height="625" alt="Demo de Odontología Caballito: consultorio con tecnología de última generación"></div>
+        <div class="info"><span class="rubro">Odontología · Caballito</span><h3>Odontología Caballito</h3><p>Un equipo de especialistas, claro desde el primer vistazo.</p><span class="ver">Ver demo</span></div>
+      </a>
+      <a class="card reveal" data-r="salud" href="https://luca-webs.github.io/demos/kam-estetica/" target="_blank" rel="noopener">
+        <div class="foto"><img loading="lazy" src="img/kam-estetica.jpg" width="1000" height="625" alt="Demo de KAM Estética: centro de estética integral en Recoleta"></div>
+        <div class="info"><span class="rubro">Estética integral · Recoleta</span><h3>KAM Estética</h3><p>Faciales, corporales y masajes, con elegancia.</p><span class="ver">Ver demo</span></div>
+      </a>
+      <a class="card reveal" data-r="salud" href="https://luca-webs.github.io/demos/estetica-palermo/" target="_blank" rel="noopener">
+        <div class="foto"><img loading="lazy" src="img/estetica-palermo.jpg" width="1000" height="625" alt="Demo de Estética Palermo: centro de estética no invasiva"></div>
+        <div class="info"><span class="rubro">Estética no invasiva · Palermo</span><h3>Estética Palermo</h3><p>Realzar la belleza sin perder naturalidad.</p><span class="ver">Ver demo</span></div>
+      </a>
+    </div>
+    <p class="nota reveal">Las demos son propuestas de rediseño hechas con información pública de cada negocio. No son los sitios oficiales y las fotos y textos son de sus dueños.</p>
+  </section>
+
+  <section id="como" aria-labelledby="h-como">
+    <div class="sec-h reveal"><h2 id="h-como">Cómo trabajo</h2></div>
+    <ol class="pasos" role="list">
+      <li class="reveal"><h3>Miro tu web actual</h3><p>Reviso qué tenés, qué falta y cómo te encuentran tus clientes hoy.</p></li>
+      <li class="reveal"><h3>Armo una demo con tu información</h3><p>Una versión nueva con tus fotos, tus servicios y tus datos reales, para que la veas funcionando.</p></li>
+      <li class="reveal"><h3>La ajustamos y la publicamos</h3><p>Hacemos los cambios que pidas, la subimos con tu dominio y queda lista para que te escriban.</p></li>
+    </ol>
+  </section>
+
+  <section class="contacto" id="contacto" aria-labelledby="h-con">
+    <h2 id="h-con" class="reveal">¿Hablamos de tu web?</h2>
+    <p class="reveal">Contame qué hacés y te muestro cómo podría verse.</p>
+    <a class="btn js-wa reveal" href="#contacto" data-msg="Hola, vi tu portafolio y quiero consultar por una web." hidden>Escribime por WhatsApp</a>
+  </section>
+
+  <div class="gigante" id="gigante" aria-hidden="true">LUCA.WEBS</div>
+  <footer>© <span id="anio">2026</span> Luca Webs · Buenos Aires</footer>
+</div>
+
+<script>
+// Número de WhatsApp (formato 549 + área + número, sin signos). Mientras esté vacío, los botones de contacto no se muestran.
+const WA = '5491124737063';
+document.getElementById('anio').textContent = new Date().getFullYear();
+document.querySelectorAll('.js-wa').forEach((a) => {
+  if (!WA) { if (a.closest('.hero')) a.hidden = true; return; }
+  a.hidden = false;
+  a.target = '_blank'; a.rel = 'noopener';
+  a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.msg)}`;
+});
+// Filtro por rubro
+const botones = [...document.querySelectorAll('.chips button')];
+botones.forEach((b) => b.addEventListener('click', () => {
+  botones.forEach((x) => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('#grilla .card').forEach((c) => (c.hidden = b.dataset.f !== 'todos' && c.dataset.r !== b.dataset.f));
+}));
+// Aparición al bajar
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach((n) => io.observe(n));
+
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const raiz = document.documentElement;
+let acento = '#ff4d2e';
+
+// Probá tu web: nombre y color en vivo
+const neg = document.getElementById('neg');
+const nombre = () => (neg.value.trim() || 'Tu negocio');
+const slug = () => (neg.value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'tunegocio').slice(0, 24);
+const pintarNombre = () => {
+  document.getElementById('mq-dom').textContent = slug();
+  document.getElementById('mq-tit').textContent = nombre();
+};
+document.querySelectorAll('input[name=tld]').forEach((r) => r.addEventListener('change', () => {
+  document.getElementById('mq-tld').textContent = r.value;
+  const m = document.getElementById('mq-hero'); m.classList.remove('pulso'); void m.offsetWidth; m.classList.add('pulso');
+}));
+neg.addEventListener('input', () => { pintarNombre(); const m = document.getElementById('mq-hero'); m.classList.remove('pulso'); void m.offsetWidth; m.classList.add('pulso'); });
+document.querySelectorAll('input[name=col]').forEach((r) => r.addEventListener('change', () => {
+  acento = r.value;
+  raiz.style.setProperty('--acento', acento);
+  document.querySelector('.probar').style.setProperty('--c', acento);
+  const m = document.getElementById('mq-hero'); m.classList.remove('pulso'); void m.offsetWidth; m.classList.add('pulso');
+  rafaga(innerWidth / 2, innerHeight / 3, 16);
+}));
+
+// Fondo vivo: puntos que huyen del cursor, se unen cerca de él y se mueven con el scroll
+const cv = document.getElementById('fondo');
+const cx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1;
+const pts = [];
+const raton = { x: -999, y: -999, on: false, auto: !fino };
+const hex = (c, a) => { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+function medir() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = W < 700 ? 34 : 68;
+  while (pts.length < n) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: 1.4 + Math.random() * 2.2, k: Math.random() < .22, vida: 1 });
+  pts.length = Math.max(n, pts.length);
+}
+function rafaga(x, y, n) {
+  if (quieto) return;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.283, v = 1.2 + Math.random() * 2.6;
+    pts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 2 + Math.random() * 2.4, k: true, vida: 1, temp: true });
+  }
+}
+function cuadro(t) {
+  cx.clearRect(0, 0, W, H);
+  if (raton.auto) { raton.x = W * (.5 + .38 * Math.sin(t / 2600)); raton.y = H * (.45 + .3 * Math.cos(t / 3300)); raton.on = true; }
+  const off = scrollY * .12;
+  for (let i = pts.length - 1; i >= 0; i--) {
+    const p = pts[i];
+    if (p.temp) { p.vida -= .012; p.vx *= .965; p.vy *= .965; if (p.vida <= 0) { pts.splice(i, 1); continue; } }
+    p.x += p.vx; p.y += p.vy;
+    if (!p.temp) {
+      if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+    }
+    if (raton.on) {
+      const dx = p.x - raton.x, dy = p.y - (raton.y + off), d = Math.hypot(dx, dy);
+      if (d < 140 && d > 0.1) { const f = (1 - d / 140) * .5; p.vx += (dx / d) * f * .12; p.vy += (dy / d) * f * .12; }
+    }
+    p.vx *= .995; p.vy *= .995;
+    const v = Math.hypot(p.vx, p.vy);
+    if (!p.temp && v < .08) { p.vx += (Math.random() - .5) * .02; p.vy += (Math.random() - .5) * .02; }
+    p.sy = ((p.y - off) % H + H) % H;
+  }
+  // uniones entre puntos cercanos
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i];
+    for (let j = i + 1; j < pts.length; j++) {
+      const b = pts[j], d = Math.hypot(a.x - b.x, a.sy - b.sy);
+      if (d < 110) { cx.strokeStyle = `rgba(20,20,20,${(1 - d / 110) * .16})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.sy); cx.lineTo(b.x, b.sy); cx.stroke(); }
+    }
+    if (raton.on) {
+      const d = Math.hypot(a.x - raton.x, a.sy - raton.y);
+      if (d < 170) { cx.strokeStyle = hex(acento, (1 - d / 170) * .75); cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(a.x, a.sy); cx.lineTo(raton.x, raton.y); cx.stroke(); }
+    }
+  }
+  pts.forEach((p) => {
+    cx.fillStyle = p.k ? hex(acento, .85 * p.vida) : `rgba(20,20,20,${.38 * p.vida})`;
+    cx.beginPath(); cx.arc(p.x, p.sy, p.r, 0, 6.283); cx.fill();
+  });
+  if (!quieto && !document.hidden) requestAnimationFrame(cuadro);
+}
+medir();
+addEventListener('resize', medir);
+if (quieto) { cuadro(0); } else { requestAnimationFrame(cuadro); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !quieto) requestAnimationFrame(cuadro); });
+const brillo = document.querySelector('.brillo');
+addEventListener('pointermove', (e) => {
+  raton.auto = false; raton.on = true; raton.x = e.clientX; raton.y = e.clientY;
+  brillo.style.setProperty('--mx', e.clientX + 'px'); brillo.style.setProperty('--my', e.clientY + 'px');
+}, { passive: true });
+document.addEventListener('pointerleave', () => { raton.on = false; });
+addEventListener('pointerdown', (e) => rafaga(e.clientX, e.clientY, 12), { passive: true });
+
+if (fino && !quieto) {
+  // Tarjetas que se inclinan hacia el cursor, con un brillo encima
+  document.querySelectorAll('.card').forEach((c) => {
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--ry', ((x - .5) * 9).toFixed(2) + 'deg');
+      c.style.setProperty('--rx', ((.5 - y) * 7).toFixed(2) + 'deg');
+      c.style.setProperty('--lx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--ly', (y * 100).toFixed(1) + '%');
+    });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+  // Botones con imán
+  document.querySelectorAll('.btn').forEach((b) => {
+    b.addEventListener('pointermove', (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .18).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * .28).toFixed(1)}px)`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+  // Cartel gigante del pie: se enciende donde pasa el cursor
+  const g = document.getElementById('gigante');
+  g.addEventListener('pointermove', (e) => { const r = g.getBoundingClientRect(); g.style.setProperty('--gx', (e.clientX - r.left) + 'px'); g.style.setProperty('--gy', (e.clientY - r.top) + 'px'); });
+}
+if (!fino || quieto) document.getElementById('gigante').style.background = 'none';
+</script>
+</body>
+</html>
